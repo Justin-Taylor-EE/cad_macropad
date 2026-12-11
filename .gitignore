@@ -1,0 +1,33 @@
+# KiCad backups, caches and local state
+*-backups/
+*.bak
+*.bck
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*-save.pro
+*-save.kicad_pcb
+_autosave-*
+\#auto_saved_files#
+fp-info-cache
+*.lck
+~*.lck
+
+# Fabrication outputs (generate per order)
+hardware/fab/
+hardware/gerbers/
+*.zip
+
+# Firmware build output
+firmware/build/
+firmware/Debug/
+firmware/Release/
+*.elf
+*.bin
+*.hex
+*.map
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
