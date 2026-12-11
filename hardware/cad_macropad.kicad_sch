@@ -1,109 +1,290 @@
-(kicad_sch (version 20260101) (generator "eeschema") (generator_version "10.0")
-
-  (uuid 7f4ea55e-7c7c-4036-97fa-0522b15a738c)
-
-  (paper "A4")
-
-  (lib_symbols
-  )
-
-  (sheet (at 30.0 40.0) (size 50.0 35.0) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "b40b2c9c-653b-431e-91b6-3090a98c457f")
-    (property "Sheetname" "Power" (at 32.54 38.73 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "power.kicad_sch" (at 32.54 76.27 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "cad_macropad"
-        (path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c" (page "2"))
-      )
-    )
-  )
-  (sheet (at 110.0 40.0) (size 50.0 35.0) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "a61060c8-5448-4ee1-9eb0-7ed5cc03ccd5")
-    (property "Sheetname" "MCU" (at 112.54 38.73 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "mcu.kicad_sch" (at 112.54 76.27 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "cad_macropad"
-        (path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c" (page "3"))
-      )
-    )
-  )
-  (sheet (at 190.0 40.0) (size 50.0 35.0) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "be56d37d-b0f4-4e8c-b091-d616a6d6d33d")
-    (property "Sheetname" "USB_Device" (at 192.54 38.73 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "usb_device.kicad_sch" (at 192.54 76.27 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "cad_macropad"
-        (path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c" (page "4"))
-      )
-    )
-  )
-  (sheet (at 30.0 110.0) (size 50.0 35.0) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "e2a7605c-8627-459c-8e47-b603798c8b2f")
-    (property "Sheetname" "USB_Host" (at 32.54 108.73 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "usb_host.kicad_sch" (at 32.54 146.27 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "cad_macropad"
-        (path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c" (page "5"))
-      )
-    )
-  )
-  (sheet (at 110.0 110.0) (size 50.0 35.0) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "bce64de1-a2d9-475a-bd7d-6a91fa4cd6ac")
-    (property "Sheetname" "Key_Matrix" (at 112.54 108.73 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "key_matrix.kicad_sch" (at 112.54 146.27 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "cad_macropad"
-        (path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c" (page "6"))
-      )
-    )
-  )
-  (sheet (at 190.0 110.0) (size 50.0 35.0) (fields_autoplaced yes)
-    (stroke (width 0.0006) (type default))
-    (fill (color 0 0 0 0.0000))
-    (uuid "bb0039f0-bfa1-4cc4-9bcd-193f987a012c")
-    (property "Sheetname" "Peripherals" (at 192.54 108.73 0)
-      (effects (font (size 1.27 1.27)) (justify left bottom))
-    )
-    (property "Sheetfile" "peripherals.kicad_sch" (at 192.54 146.27 0)
-      (effects (font (size 1.27 1.27)) (justify left top))
-    )
-    (instances
-      (project "cad_macropad"
-        (path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c" (page "7"))
-      )
-    )
-  )
-  (sheet_instances
-    (path "/" (page "1"))
-  )
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "7f4ea55e-7c7c-4036-97fa-0522b15a738c")
+	(paper "A4")
+	(lib_symbols)
+	(sheet
+		(at 110 40)
+		(size 50 35)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a61060c8-5448-4ee1-9eb0-7ed5cc03ccd5")
+		(property "Sheetname" "MCU"
+			(at 112.54 38.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 112.54 76.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "cad_macropad"
+				(path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 40)
+		(size 50 35)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b40b2c9c-653b-431e-91b6-3090a98c457f")
+		(property "Sheetname" "Power"
+			(at 32.54 38.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 32.54 76.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "cad_macropad"
+				(path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 190 110)
+		(size 50 35)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "bb0039f0-bfa1-4cc4-9bcd-193f987a012c")
+		(property "Sheetname" "Peripherals"
+			(at 192.54 108.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "peripherals.kicad_sch"
+			(at 192.54 146.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "cad_macropad"
+				(path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 110 110)
+		(size 50 35)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "bce64de1-a2d9-475a-bd7d-6a91fa4cd6ac")
+		(property "Sheetname" "Key_Matrix"
+			(at 112.54 108.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "key_matrix.kicad_sch"
+			(at 112.54 146.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "cad_macropad"
+				(path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 190 40)
+		(size 50 35)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "be56d37d-b0f4-4e8c-b091-d616a6d6d33d")
+		(property "Sheetname" "USB_Device"
+			(at 192.54 38.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb_device.kicad_sch"
+			(at 192.54 76.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "cad_macropad"
+				(path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 110)
+		(size 50 35)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.0006)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "e2a7605c-8627-459c-8e47-b603798c8b2f")
+		(property "Sheetname" "USB_Host"
+			(at 32.54 108.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb_host.kicad_sch"
+			(at 32.54 146.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "cad_macropad"
+				(path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
 )

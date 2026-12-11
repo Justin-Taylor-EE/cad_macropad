@@ -1,8 +1,8 @@
 (kicad_sch
-	(version 20260101)
+	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid 0ed87916-5869-482e-abd9-1914be7f819e)
+	(uuid "0ed87916-5869-482e-abd9-1914be7f819e")
 	(paper "A4")
 	(lib_symbols
 		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
@@ -1322,163 +1322,88 @@
 			(embedded_fonts no)
 		)
 	)
-	(symbol
-		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
-		(at 69.85 95.25 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d193a8a7-6dc7-4d70-a86e-85e800fe7faf")
-		(property "Reference" "J2"
-			(at 69.85 77.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(no_connect
+		(at 85.09 110.49)
+		(uuid "5a851729-dc64-4e8d-ae30-746628ed38e1")
+	)
+	(no_connect
+		(at 85.09 107.95)
+		(uuid "93143500-d7db-4584-93d1-3165dcc5649b")
+	)
+	(label "CC1"
+		(at 85.09 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Value" "USB-C (to PC)"
-			(at 69.85 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(uuid "1fe9ea2a-6af6-4d37-ae42-36f5ce319c48")
+	)
+	(label "CC2"
+		(at 144.78 135.89 90)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left bottom)
 		)
-		(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
-			(at 73.66 95.25 0)
+		(uuid "b6d24c74-d63c-4e70-bfa3-81108e91965c")
+	)
+	(label "CC2"
+		(at 85.09 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e38436b6-bbd7-4253-8774-60f57f498f7d")
+	)
+	(label "CC1"
+		(at 129.54 135.89 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ed654149-8fd9-420a-b6b0-102266290689")
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 62.23 118.11 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "00c4d508-eef4-44ed-a061-480cd43c8de3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 62.23 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
-			(at 73.66 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
-			(at 69.85 95.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "A1"
-			(uuid "e6e3a3d9-ed5f-4260-b6aa-afbc7b933d5b")
-		)
-		(pin "A12"
-			(uuid "223537b8-8bf7-4bff-a970-64b831f62b00")
-		)
-		(pin "A4"
-			(uuid "533689ed-dfa1-44a5-b85c-e607d78d32d1")
-		)
-		(pin "A5"
-			(uuid "05d2a679-1812-4cbf-b07e-93558e5ebcbf")
-		)
-		(pin "A6"
-			(uuid "a52689af-416e-495c-bcf5-7ca6b69c252e")
-		)
-		(pin "A7"
-			(uuid "a6075d65-9506-4bb1-8276-c972b827c16e")
-		)
-		(pin "A8"
-			(uuid "5da0122b-4ddb-4420-811c-1f7fd73adf62")
-		)
-		(pin "A9"
-			(uuid "3cf279cd-7047-4682-afaf-1fe535ff296c")
-		)
-		(pin "B1"
-			(uuid "ed83459d-d3d1-4bc1-8932-3f4231d737ba")
-		)
-		(pin "B12"
-			(uuid "883d9695-6434-419f-a16c-f01ea2e6b1f0")
-		)
-		(pin "B4"
-			(uuid "1e0b532b-3721-4ac3-b90b-91f66daa02a8")
-		)
-		(pin "B5"
-			(uuid "240c0199-be75-40b6-a26f-05e09ce2df04")
-		)
-		(pin "B6"
-			(uuid "409b46d3-e3ca-4f24-aef6-cdbb054eaa32")
-		)
-		(pin "B7"
-			(uuid "4a7512af-573d-408f-8691-02422bfa8b0f")
-		)
-		(pin "B8"
-			(uuid "4ebd7958-4737-4a32-bb47-6e494aa924fe")
-		)
-		(pin "B9"
-			(uuid "a74c5572-b7fa-4199-9619-44ad3abba110")
-		)
-		(pin "SH"
-			(uuid "587851d8-f910-44ad-a376-b54ee89bf7b5")
-		)
-		(instances
-			(project "cad_macropad"
-				(path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c/be56d37d-b0f4-4e8c-b091-d616a6d6d33d"
-					(reference "J2")
-					(unit 1)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "Device:R")
-		(at 129.54 139.7 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ed81dd00-6a51-4c1b-b265-ea6d9f37ec7a")
-		(property "Reference" "R10"
-			(at 127.0 139.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 190.5 97.79 270)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
-		(property "Value" "5.1k"
-			(at 132.08 139.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 127.762 139.7 90)
+		(uuid "50de3289-b0a8-41ba-ad24-f3b2d7295568")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 190.5 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1488,8 +1413,19 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 129.54 139.7 0)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 69.85 118.11 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "53dc13e0-c248-4bbd-be91-ded0648f6b16")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 69.85 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1499,8 +1435,19 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 129.54 139.7 0)
+	)
+	(global_label "USB_DEV_DM"
+		(shape bidirectional)
+		(at 195.58 90.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5dede205-de3d-4e1e-b8d8-7055bb68c8a1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 195.58 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1510,17 +1457,245 @@
 				)
 			)
 		)
-		(pin "1"
-			(uuid "3e95bf94-4917-4181-b2e2-8a9763d453cd")
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 129.54 143.51 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
 		)
-		(pin "2"
-			(uuid "5e3c8686-9c0b-4174-9fb2-de49a1396b6c")
+		(uuid "79c2ba11-3c31-4fe0-a0de-4ee24029ad84")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 129.54 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
-		(instances
-			(project "cad_macropad"
-				(path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c/be56d37d-b0f4-4e8c-b091-d616a6d6d33d"
-					(reference "R10")
-					(unit 1)
+	)
+	(global_label "VBUS_IN"
+		(shape bidirectional)
+		(at 190.5 85.09 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8690ba50-84ed-4425-8cd5-bf840ad84d41")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 190.5 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "USB_DEV_DP"
+		(shape bidirectional)
+		(at 85.09 97.79 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "86af152c-932b-44a1-8c67-15bdd5153e63")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 85.09 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "USB_DEV_DM"
+		(shape bidirectional)
+		(at 85.09 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "996f7ccf-26fa-4490-8dd6-185d390dc298")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 85.09 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "USB_DEV_DP"
+		(shape bidirectional)
+		(at 195.58 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9d7f7cdf-ebcb-4014-bbaf-e39875d3595a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 195.58 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 144.78 143.51 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b4c521da-eb60-43bf-a7c6-33afc0ebc98e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 144.78 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "USB_DEV_DM"
+		(shape bidirectional)
+		(at 85.09 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b96ebc67-dc49-4f04-916c-deb936bb88ba")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 85.09 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "USB_DEV_DP"
+		(shape bidirectional)
+		(at 185.42 92.71 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cb031b16-3eef-43b7-8c60-d808f84e5e72")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 185.42 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "VBUS_IN"
+		(shape bidirectional)
+		(at 85.09 80.01 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cb950991-e0e0-4cad-95c0-5e93656312ec")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 85.09 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "USB_DEV_DP"
+		(shape bidirectional)
+		(at 85.09 100.33 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e42b0054-52ef-4ae4-85cd-b051b33297be")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 85.09 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "USB_DEV_DM"
+		(shape bidirectional)
+		(at 185.42 90.17 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fa9c1b47-0d7d-48c9-be01-967384d57664")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 185.42 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -1700,203 +1875,208 @@
 			)
 		)
 	)
-	(global_label "VBUS_IN"
-		(at 85.08999999999999 80.01 0)
-		(effects
-			(font
-				(size 1.27 1.27)
+	(symbol
+		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
+		(at 69.85 95.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d193a8a7-6dc7-4d70-a86e-85e800fe7faf")
+		(property "Reference" "J2"
+			(at 69.85 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify left)
 		)
-		(uuid "cb950991-e0e0-4cad-95c0-5e93656312ec")
-	)
-	(global_label "GND"
-		(at 69.85 118.11 270)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "Value" "USB-C (to PC)"
+			(at 69.85 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify right)
 		)
-		(uuid "53dc13e0-c248-4bbd-be91-ded0648f6b16")
-	)
-	(global_label "GND"
-		(at 62.23 118.11 270)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+			(at 73.66 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify right)
 		)
-		(uuid "00c4d508-eef4-44ed-a061-480cd43c8de3")
-	)
-	(global_label "USB_DEV_DP"
-		(at 85.08999999999999 97.79 0)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+			(at 73.66 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify left)
 		)
-		(uuid "86af152c-932b-44a1-8c67-15bdd5153e63")
-	)
-	(global_label "USB_DEV_DP"
-		(at 85.08999999999999 100.33 0)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
+			(at 69.85 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify left)
 		)
-		(uuid "e42b0054-52ef-4ae4-85cd-b051b33297be")
-	)
-	(global_label "USB_DEV_DM"
-		(at 85.08999999999999 92.71 0)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(pin "A1"
+			(uuid "e6e3a3d9-ed5f-4260-b6aa-afbc7b933d5b")
+		)
+		(pin "A12"
+			(uuid "223537b8-8bf7-4bff-a970-64b831f62b00")
+		)
+		(pin "A4"
+			(uuid "533689ed-dfa1-44a5-b85c-e607d78d32d1")
+		)
+		(pin "A5"
+			(uuid "05d2a679-1812-4cbf-b07e-93558e5ebcbf")
+		)
+		(pin "A6"
+			(uuid "a52689af-416e-495c-bcf5-7ca6b69c252e")
+		)
+		(pin "A7"
+			(uuid "a6075d65-9506-4bb1-8276-c972b827c16e")
+		)
+		(pin "A8"
+			(uuid "5da0122b-4ddb-4420-811c-1f7fd73adf62")
+		)
+		(pin "A9"
+			(uuid "3cf279cd-7047-4682-afaf-1fe535ff296c")
+		)
+		(pin "B1"
+			(uuid "ed83459d-d3d1-4bc1-8932-3f4231d737ba")
+		)
+		(pin "B12"
+			(uuid "883d9695-6434-419f-a16c-f01ea2e6b1f0")
+		)
+		(pin "B4"
+			(uuid "1e0b532b-3721-4ac3-b90b-91f66daa02a8")
+		)
+		(pin "B5"
+			(uuid "240c0199-be75-40b6-a26f-05e09ce2df04")
+		)
+		(pin "B6"
+			(uuid "409b46d3-e3ca-4f24-aef6-cdbb054eaa32")
+		)
+		(pin "B7"
+			(uuid "4a7512af-573d-408f-8691-02422bfa8b0f")
+		)
+		(pin "B8"
+			(uuid "4ebd7958-4737-4a32-bb47-6e494aa924fe")
+		)
+		(pin "B9"
+			(uuid "a74c5572-b7fa-4199-9619-44ad3abba110")
+		)
+		(pin "SH"
+			(uuid "587851d8-f910-44ad-a376-b54ee89bf7b5")
+		)
+		(instances
+			(project "cad_macropad"
+				(path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c/be56d37d-b0f4-4e8c-b091-d616a6d6d33d"
+					(reference "J2")
+					(unit 1)
+				)
 			)
-			(justify left)
 		)
-		(uuid "b96ebc67-dc49-4f04-916c-deb936bb88ba")
 	)
-	(global_label "USB_DEV_DM"
-		(at 85.08999999999999 95.25 0)
-		(effects
-			(font
-				(size 1.27 1.27)
+	(symbol
+		(lib_id "Device:R")
+		(at 129.54 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ed81dd00-6a51-4c1b-b265-ea6d9f37ec7a")
+		(property "Reference" "R10"
+			(at 127 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify left)
 		)
-		(uuid "996f7ccf-26fa-4490-8dd6-185d390dc298")
-	)
-	(global_label "GND"
-		(at 129.54 143.51 270)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "Value" "5.1k"
+			(at 132.08 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify right)
 		)
-		(uuid "79c2ba11-3c31-4fe0-a0de-4ee24029ad84")
-	)
-	(global_label "GND"
-		(at 144.78 143.51 270)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 127.762 139.7 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify right)
 		)
-		(uuid "b4c521da-eb60-43bf-a7c6-33afc0ebc98e")
-	)
-	(global_label "USB_DEV_DM"
-		(at 185.42 90.17 180)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "Datasheet" ""
+			(at 129.54 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify right)
 		)
-		(uuid "fa9c1b47-0d7d-48c9-be01-967384d57664")
-	)
-	(global_label "GND"
-		(at 190.5 97.79 270)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(property "Description" "Resistor"
+			(at 129.54 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
-			(justify right)
 		)
-		(uuid "50de3289-b0a8-41ba-ad24-f3b2d7295568")
-	)
-	(global_label "USB_DEV_DP"
-		(at 185.42 92.71000000000001 180)
-		(effects
-			(font
-				(size 1.27 1.27)
+		(pin "1"
+			(uuid "3e95bf94-4917-4181-b2e2-8a9763d453cd")
+		)
+		(pin "2"
+			(uuid "5e3c8686-9c0b-4174-9fb2-de49a1396b6c")
+		)
+		(instances
+			(project "cad_macropad"
+				(path "/7f4ea55e-7c7c-4036-97fa-0522b15a738c/be56d37d-b0f4-4e8c-b091-d616a6d6d33d"
+					(reference "R10")
+					(unit 1)
+				)
 			)
-			(justify right)
 		)
-		(uuid "cb031b16-3eef-43b7-8c60-d808f84e5e72")
-	)
-	(global_label "USB_DEV_DP"
-		(at 195.58 92.71000000000001 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "9d7f7cdf-ebcb-4014-bbaf-e39875d3595a")
-	)
-	(global_label "VBUS_IN"
-		(at 190.5 85.09 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "8690ba50-84ed-4425-8cd5-bf840ad84d41")
-	)
-	(global_label "USB_DEV_DM"
-		(at 195.58 90.17 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "5dede205-de3d-4e1e-b8d8-7055bb68c8a1")
-	)
-	(label "CC1"
-		(at 85.08999999999999 85.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1fe9ea2a-6af6-4d37-ae42-36f5ce319c48")
-	)
-	(label "CC2"
-		(at 85.08999999999999 87.63 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e38436b6-bbd7-4253-8774-60f57f498f7d")
-	)
-	(label "CC1"
-		(at 129.54 135.89 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ed654149-8fd9-420a-b6b0-102266290689")
-	)
-	(label "CC2"
-		(at 144.78 135.89 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b6d24c74-d63c-4e70-bfa3-81108e91965c")
-	)
-	(no_connect
-		(at 85.08999999999999 107.95)
-		(uuid "93143500-d7db-4584-93d1-3165dcc5649b")
-	)
-	(no_connect
-		(at 85.08999999999999 110.49)
-		(uuid "5a851729-dc64-4e8d-ae30-746628ed38e1")
 	)
 	(sheet_instances
 		(path "/"
