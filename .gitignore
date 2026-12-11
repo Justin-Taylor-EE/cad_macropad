@@ -31,3 +31,6 @@ firmware/Release/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# KiCad MCP tool backups
+.mcp-backups/
