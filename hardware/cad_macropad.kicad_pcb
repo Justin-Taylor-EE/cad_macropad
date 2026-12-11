@@ -295,10 +295,30 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom board_only)
-		(fp_circle (center 0 0) (end 2.45 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
-		(fp_circle (center 0 0) (end 2.2 0) (stroke (width 0.15) (type solid)) (fill no) (layer "Cmts.User"))
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "d75d3012-bb86-4d9a-afd6-1083d442dbfe")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "ced695c7-106c-4490-9b20-a02ad687be64")
+		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 3.2 3.2)
@@ -6949,10 +6969,30 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom board_only)
-		(fp_circle (center 0 0) (end 2.45 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
-		(fp_circle (center 0 0) (end 2.2 0) (stroke (width 0.15) (type solid)) (fill no) (layer "Cmts.User"))
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "c5110080-a436-4dac-b17a-fa1951e273bd")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "f5b31819-55da-4382-9069-0042dc88b68f")
+		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 3.2 3.2)
@@ -19787,7 +19827,7 @@
 	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "c15e2302-40e6-4cf5-8a0f-9a55fa163a88")
-		(at 143.9 172.5)
+		(at 143.2 170.5)
 		(property "Reference" "MH6"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -19830,10 +19870,30 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom board_only)
-		(fp_circle (center 0 0) (end 2.45 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
-		(fp_circle (center 0 0) (end 2.2 0) (stroke (width 0.15) (type solid)) (fill no) (layer "Cmts.User"))
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "299d0413-3bd9-42e4-8063-96c472d966c1")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "78570012-5b0b-4c9e-9cc4-a1bdc86f3646")
+		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 3.2 3.2)
@@ -23273,7 +23333,7 @@
 	(footprint "MountingHole:MountingHole_2.2mm_M2"
 		(layer "F.Cu")
 		(uuid "e76dd4f0-d59e-4a61-a4eb-25b437e936bd")
-		(at 143.5 148)
+		(at 142.5 148)
 		(property "Reference" "MH5"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -23316,10 +23376,30 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom board_only)
-		(fp_circle (center 0 0) (end 2.45 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
-		(fp_circle (center 0 0) (end 2.2 0) (stroke (width 0.15) (type solid)) (fill no) (layer "Cmts.User"))
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "30000e95-f670-490e-9656-a43cae0ab979")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "ce6e6819-1d64-4240-81c9-b882e9606c8f")
+		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 3.2 3.2)
@@ -23375,10 +23455,30 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom board_only)
-		(fp_circle (center 0 0) (end 2.45 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
-		(fp_circle (center 0 0) (end 2.2 0) (stroke (width 0.15) (type solid)) (fill no) (layer "Cmts.User"))
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "c107aa9d-9bad-455e-8dbc-e23994e5263e")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "2cd59a07-cb10-4621-a39d-cd87a8b310fb")
+		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 3.2 3.2)
@@ -23750,16 +23850,194 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom board_only)
-		(fp_circle (center 0 0) (end 2.45 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
-		(fp_circle (center 0 0) (end 2.2 0) (stroke (width 0.15) (type solid)) (fill no) (layer "Cmts.User"))
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "fd52f800-2cbd-444e-8dd2-7bb09c7c0725")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "cf0f693d-9e12-4f10-ad0c-faf70f49d28a")
+		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 3.2 3.2)
 			(drill 2.2)
 			(layers "*.Mask")
 			(uuid "be32a5b7-d4f7-4e38-8549-fc3ba65ffa53")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
+		(layer "F.Cu")
+		(uuid "0e463f66-b3c5-4bea-ac19-c59a0744baaa")
+		(at 94.5 89)
+		(property "Reference" "MH7"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "1e5fff8d-a6d7-4028-a8ec-dafb594de87f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole_2.2mm_M2"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "f2650a5a-9260-4e6e-a5d0-8a9bfcf5ac11")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c136031-3933-4821-a072-5ce3cc8dc012")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cde4876c-3159-41b0-a0a3-76ebb8b1996b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "64b5aab4-2fff-465e-a514-8a655604324e")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "7a0b1845-19e0-4b9b-a0fa-774407198a68")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 3.2 3.2)
+			(drill 2.2)
+			(layers "*.Mask")
+			(uuid "c6a99906-d0ec-462a-a53e-ed1fff53a8de")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "MountingHole:MountingHole_2.2mm_M2"
+		(layer "F.Cu")
+		(uuid "6e1fd69e-6c25-45a4-a398-c2487885fa56")
+		(at 143.6 95.5)
+		(property "Reference" "MH8"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "026b49db-1e93-463f-a52c-aa7169b88435")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole_2.2mm_M2"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "b3e6aee7-fc5d-4167-a9b8-ecfb7e01e187")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a462e4c0-6924-42ec-a5f7-8c493165cb0a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eae7dde0-5bae-49b7-ab1b-c3b67775f94a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 2.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "0da6621e-715d-4839-aaa4-c10a6643ecb5")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "35260844-9a96-45ca-a186-4e2b03f98ba3")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 3.2 3.2)
+			(drill 2.2)
+			(layers "*.Mask")
+			(uuid "8d34527d-21b5-4678-a25f-9f385f16d925")
 		)
 		(embedded_fonts no)
 	)
@@ -28488,7 +28766,7 @@
 		(mid 46.43934 79.43934)
 		(end 47.5 79)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -28498,7 +28776,7 @@
 		(start 46 174.5)
 		(end 46 80.5)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -28508,7 +28786,7 @@
 		(start 47.5 79)
 		(end 144.5 79)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -28519,7 +28797,7 @@
 		(mid 46.43934 175.56066)
 		(end 46 174.5)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -28530,7 +28808,7 @@
 		(mid 145.56066 79.43934)
 		(end 146 80.5)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -28540,7 +28818,7 @@
 		(start 144.5 176)
 		(end 47.5 176)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -28550,7 +28828,7 @@
 		(start 146 80.5)
 		(end 146 174.5)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
@@ -28561,7 +28839,7 @@
 		(mid 145.56066 175.56066)
 		(end 144.5 176)
 		(stroke
-			(width 0)
+			(width 0.1)
 			(type default)
 		)
 		(layer "Edge.Cuts")
