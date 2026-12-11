@@ -39,7 +39,7 @@ docs/       Design notes and plan
 - [x] Key matrix schematic (4×4, COL2ROW diodes)
 - [x] MCU sheet (STM32F405RGT6, crystal, BOOT0/BOOT1, reset, SWD, status LED)
 - [x] Power, USB device, USB host, peripherals sheets (ERC clean)
-- [ ] Swap switch footprints to Kailh MX hot-swap
+- [x] Switch footprints: Kailh MX hot-swap (`SW_Hotswap_Kailh_MX_1.00u`)
 - [ ] Pick exact crystal and set load caps; add LCSC part numbers
 - [ ] Dual-USB proof of concept on a dev board
 - [ ] PCB layout, plate, case
