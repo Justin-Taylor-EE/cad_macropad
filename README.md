@@ -37,9 +37,10 @@ docs/       Design notes and plan
 
 - [x] KiCad project + hierarchical sheets
 - [x] Key matrix schematic (4×4, COL2ROW diodes)
+- [x] MCU sheet (STM32F405RGT6, crystal, BOOT0/BOOT1, reset, SWD, status LED)
+- [x] Power, USB device, USB host, peripherals sheets (ERC clean)
 - [ ] Swap switch footprints to Kailh MX hot-swap
-- [ ] MCU sheet (STM32F405RGT6, crystal, BOOT0, SWD)
-- [ ] Power, USB device, USB host, peripherals sheets
+- [ ] Pick exact crystal and set load caps; add LCSC part numbers
 - [ ] Dual-USB proof of concept on a dev board
 - [ ] PCB layout, plate, case
 - [ ] Firmware

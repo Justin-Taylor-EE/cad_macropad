@@ -21,6 +21,26 @@ Fallbacks if dual-port USB proves unreliable on the dev board:
 | Key_Matrix | 4×4 MX hot-swap, 1N4148W per key, COL2ROW |
 | Peripherals | EC11 encoder, SSD1306 OLED (I2C), PROG button, optional SK6812MINI-E |
 
+## MCU pin map (STM32F405RGT6, LQFP-64)
+
+| Function | Pin(s) | Notes |
+|---|---|---|
+| ROW0–ROW3 | PC0–PC3 | Outputs, driven low one at a time (diode cathode on row) |
+| COL0–COL3 | PC6–PC9 | Inputs with internal pull-up (read low = pressed) |
+| USB device D−/D+ | PA11 / PA12 | OTG_FS → USB-C |
+| USB host D−/D+ | PB14 / PB15 | OTG_HS (internal FS PHY) → USB-A |
+| USB_HOST_EN | PB10 | TPS2051C enable, 10k pull-down (off at reset) |
+| USB_HOST_FLT | PB11 | TPS2051C fault, open-drain, 10k pull-up |
+| I2C1 SCL / SDA | PB6 / PB7 | OLED, 4.7k pull-ups |
+| ENC_A / ENC_B | PA6 / PA7 | TIM3 encoder mode |
+| ENC_SW | PA5 | 10k pull-up |
+| PROG_BTN | PC13 | 10k pull-up, active low |
+| LED_DATA | PA0 | Reserved for RGB (TIM2/TIM5 + DMA), test point only for now |
+| STATUS_LED | PB1 | Through 1k |
+| SWDIO / SWCLK / SWO | PA13 / PA14 / PB3 | 10-pin 1.27 mm Cortex debug header |
+| HSE | PH0 / PH1 | 8 MHz crystal |
+| BOOT0 / BOOT1 | BOOT0 / PB2 | 10k pull-downs; hold BOOT0 button at reset for USB DFU |
+
 ## Hot-swap footprint
 
 Kailh CPG151101S11 socket, from the "Keyswitch Kicad Library" (KiCad PCM).
