@@ -40,7 +40,7 @@ docs/       Design notes and plan
 - [x] MCU sheet (STM32F405RGT6, crystal, BOOT0/BOOT1, reset, SWD, status LED)
 - [x] Power, USB device, USB host, peripherals sheets (ERC clean)
 - [x] Switch footprints: Kailh MX hot-swap (`SW_Hotswap_Kailh_MX_1.00u`)
-- [ ] Pick exact crystal and set load caps; add LCSC part numbers
+- [x] Crystal chosen (8 MHz, 12 pF load, 15 pF caps); LCSC part numbers on every part (`hardware/bom/`)
 - [ ] Dual-USB proof of concept on a dev board
 - [ ] PCB layout, plate, case
 - [ ] Firmware

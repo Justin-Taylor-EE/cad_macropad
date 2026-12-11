@@ -1013,6 +1013,9 @@
 				)
 			)
 		)
+    (property "LCSC" "C51118" (at 129.54 74.93 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "1"
 			(uuid "dd569a12-2889-48b6-9196-5b80d774a3c2")
 		)
@@ -1103,6 +1106,9 @@
 				)
 			)
 		)
+    (property "LCSC" "C15850" (at 95.25 85.09 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "1"
 			(uuid "9ff5563e-98f4-4da0-9810-5f986c3139c6")
 		)
@@ -1336,6 +1342,9 @@
 				)
 			)
 		)
+    (property "LCSC" "C14663" (at 180.34 85.09 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "1"
 			(uuid "139a036a-eeed-48ba-93f0-b6daa277a2df")
 		)
@@ -1416,6 +1425,9 @@
 				)
 			)
 		)
+    (property "LCSC" "C883124" (at 59.69 69.85 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "1"
 			(uuid "5117ced4-2daf-46db-b54b-40bba9f39fc6")
 		)
@@ -1497,6 +1509,9 @@
 				)
 			)
 		)
+    (property "LCSC" "C15850" (at 165.1 85.09 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
 		(pin "1"
 			(uuid "ba220199-f319-4ede-9b4f-5535d7df182f")
 		)
