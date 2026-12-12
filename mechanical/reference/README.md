@@ -59,9 +59,14 @@ The official Cherry drawing could not be downloaded; sizes are the standard publ
 
 | Feature | Size |
 |---|---|
-| Header | 1x4, 2.54 mm pitch, 2.5 mm plastic; pins 0.64 mm square |
+| Header | 1x4, 2.54 mm pitch, 2.5 mm plastic; pins 0.64 mm square. Pin order top to bottom (+Y to -Y): SDA, SCL, VCC, GND (pin 1, square pad, at Y 80.92) |
 | Module PCB | 38 x 12 x 1.2 mm on the header (thickness estimated) |
 | Glass | 30 x 11.5 x 1.2 mm (typical UG-2832 panel), top at 4.9 mm |
 | Active area | 22.38 x 5.58 mm (shown as a thin blue body; position estimated) |
 
 Not modelled: keycaps, encoder knob, USB cables and plugs, LED windows and plate clips on the switches.
+
+## Board changes not shown in the model
+
+Copper (tracks, GND pours) is not part of the KiCad 3D export and has no mechanical effect.
+Rotating C11/C12 by 180 degrees (pre-route setup) leaves their 0603 bodies identical.
