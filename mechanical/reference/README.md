@@ -6,7 +6,7 @@ Reference model of the assembled macropad PCB, for designing the case and plate.
 |---|---|
 | `cad_macropad_pcba_reference.sc` | SolidCraft design (open in SolidCraft) |
 | `cad_macropad_pcba_reference.step` | Same model as STEP, for any CAD tool |
-| `cad_macropad_pcba_iso.png` | Preview |
+| `cad_macropad_pcba_iso.png`, `cad_macropad_pcba_detail.png` | Previews |
 
 ## Coordinates
 
@@ -16,18 +16,52 @@ Reference model of the assembled macropad PCB, for designing the case and plate.
 
 ## Where the geometry comes from
 
-From KiCad's own 3D models (exported with `kicad-cli pcb export step --no-dnp --subst-models --user-origin 46x176mm`):
+From KiCad's own 3D models (`kicad-cli pcb export step --no-dnp --subst-models --user-origin 46x176mm`):
 board with holes, STM32, USB-A (J3), tactile buttons, hot-swap sockets and diodes (underside), and the small parts.
 J1 (programming header) is DNP and left out.
 
-Simplified envelopes added in SolidCraft (no model in the KiCad library):
+Modelled in SolidCraft (no model in the KiCad library). Heights are above the board top (Z 1.51).
 
-| Part | Envelope (Z from board top, 1.51 mm) |
+### SW19: Alps EC11E18244A5 encoder (Alps catalogue, EC11E drawing No. 3)
+
+| Feature | Size |
 |---|---|
-| MX switches SW1-SW16, 19.05 mm pitch | 14 x 14 lower housing to plate top (5.0 mm), 15.6 x 15.6 upper housing to 11.6 mm, 5.5 mm stem to 16.6 mm |
-| J2 USB-C (HRO TYPE-C-31-M-12) | 9.04 x 7.4 x 3.26 mm, front face 0.05 mm past the top edge |
-| SW19 EC11 encoder (H20) | 12.12 x 11.72 x 6.5 mm housing, M7 bushing to 11.5 mm, 6 mm shaft to 20 mm |
-| J4 0.91" OLED module | 2.5 mm header, 38.1 x 12.1 x 1.2 mm module PCB, 30 x 11.5 x 1.4 mm glass (top at 5.1 mm) |
+| Frame | 12 x 11.7 mm, 4.5 mm tall |
+| Bushing | 7 mm long, top at 11.5 mm (diameter 7 mm is not on the drawing: estimate) |
+| Shaft | diameter 6, tip at **24.5 mm** (20 mm above the frame), C1 tip chamfer |
+| D-flat | 4.5 mm across flats over the top 10 mm (flat faces +X; real orientation set by the detent) |
+| Mounting tabs | 12.5 mm apart, 3.5 mm below the seating plane |
+| Pins | A, C, B at 2.5 mm pitch, 7.5 mm from the shaft; switch D, E 5 mm apart, 7 mm the other side; 3.5 mm long |
+| Push switch travel | 1.5 mm (not modelled as motion) |
 
-Not modelled: keycaps, encoder knob, USB cables and plugs.
-The MX switch plate sits with its top face at Z = 6.51 mm (1.5 mm plate: 5.01 to 6.51).
+### J2: HRO TYPE-C-31-M-12 USB-C (HRO drawing via LCSC, KiCad footprint)
+
+| Feature | Size |
+|---|---|
+| Shell | obround 8.94 x 3.26 mm (R 1.63 ends), 7.35 mm deep, front flush with the board edge |
+| Opening | 8.34 x 2.56 mm obround, 6.6 mm deep |
+| Tongue | 0.70 mm thick, 6.6 mm wide (width estimated) |
+| Shell legs | 4, at x +/-4.32 from centre, through the board (footprint slot positions) |
+
+### SW1-SW16: MX switches (KiCad hot-swap footprint + standard MX dimensions)
+
+The official Cherry drawing could not be downloaded; sizes are the standard published MX values.
+
+| Feature | Size |
+|---|---|
+| Pitch | 19.05 mm, centres on the socket footprints |
+| Bottom housing | 14 x 14 mm, from the board to the plate top at 5.0 mm (plate 1.5 mm: 3.5 to 5.0) |
+| Top housing | 15.6 x 15.6 mm skirt (1 mm), tapering to 11 x 11 mm, top 6.6 mm above the plate |
+| Stem | 7.2 x 5.6 mm slider, cross 4.1 mm (arms 1.17 / 1.31), top 11.6 mm above the plate |
+| Below housing | centre post diameter 3.9 and PCB pegs diameter 1.7 at x +/-5.08 (3.0 mm long); contact pins diameter 1.5 at (-3.81, +2.54) and (+2.54, +5.08), 3.3 mm long |
+
+### J4: 0.91" 128x32 SSD1306 OLED module (project footprint + typical panel)
+
+| Feature | Size |
+|---|---|
+| Header | 1x4, 2.54 mm pitch, 2.5 mm plastic; pins 0.64 mm square |
+| Module PCB | 38 x 12 x 1.2 mm on the header (thickness estimated) |
+| Glass | 30 x 11.5 x 1.2 mm (typical UG-2832 panel), top at 4.9 mm |
+| Active area | 22.38 x 5.58 mm (shown as a thin blue body; position estimated) |
+
+Not modelled: keycaps, encoder knob, USB cables and plugs, LED windows and plate clips on the switches.
