@@ -7477,7 +7477,7 @@
 				)
 			)
 		)
-		(property "Value" "500mA hold"
+		(property "Value" "750mA hold"
 			(at 0 1.83 0)
 			(layer "F.Fab")
 			(uuid "8fff32f6-24c2-40c7-857b-8df6460e3665")
@@ -7522,7 +7522,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C883124"
+		(property "LCSC" "C976304"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14332,7 +14332,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C12624"
+		(property "LCSC" "C2286"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

@@ -1381,7 +1381,7 @@
 				)
 			)
 		)
-		(property "Value" "500mA hold"
+		(property "Value" "750mA hold"
 			(at 59.69 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1425,7 +1425,7 @@
 				)
 			)
 		)
-    (property "LCSC" "C883124" (at 59.69 69.85 0)
+    (property "LCSC" "C976304" (at 59.69 69.85 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"

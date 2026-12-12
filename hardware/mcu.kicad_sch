@@ -5881,7 +5881,7 @@
 				)
 			)
 		)
-    (property "LCSC" "C12624" (at 222.25 142.24 0)
+    (property "LCSC" "C2286" (at 222.25 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
