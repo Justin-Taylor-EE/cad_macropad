@@ -34,3 +34,6 @@ Thumbs.db
 
 # KiCad MCP tool backups
 .mcp-backups/
+
+# SolidCraft open-file locks
+.~*.lock
