@@ -29,7 +29,7 @@ Firmware: STM32 HAL/LL + [TinyUSB](https://github.com/hathach/tinyusb)
 
 ```
 hardware/   KiCad 10 project (schematic + PCB)
-firmware/   STM32 firmware (not started)
+firmware/   STM32 firmware (hardware test firmware so far)
 docs/       Design notes and plan
 ```
 
@@ -43,7 +43,8 @@ docs/       Design notes and plan
 - [x] Crystal chosen (8 MHz, 12 pF load, 15 pF caps); LCSC part numbers on every part (`hardware/bom/`)
 - [ ] Dual-USB proof of concept on a dev board
 - [ ] PCB layout, plate, case
-- [ ] Firmware
+- [x] Hardware test firmware (`firmware/`: matrix, encoder, OLED, dual USB device + host)
+- [ ] Macro firmware
 
 See [docs/plan.md](docs/plan.md) for the full plan.
 
