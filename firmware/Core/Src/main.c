@@ -53,6 +53,7 @@ static void print_status(void) {
   log_printf("USB-A:     power %s, fault %s, %u device(s), keyboard %s\r\n",
              board_host_power_is_on() ? "on" : "off", board_host_fault() ? "YES" : "no",
              usb_host_device_count(), usb_host_keyboard() ? "yes" : "no");
+  usb_host_print_keyboards();
   log_printf("last key from keyboard: %s\r\n", usb_host_last_key()[0] ? usb_host_last_key() : "(none)");
 }
 

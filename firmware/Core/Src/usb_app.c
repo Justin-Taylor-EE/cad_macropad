@@ -11,13 +11,21 @@
 static bool    s_pc_mounted;
 static bool    s_terminal_open;
 static uint8_t s_host_devices;
-static bool    s_is_keyboard[CFG_TUH_HID];   // per HID instance index
 static char    s_last_key[24];
+
+// Per HID instance index.
+typedef struct {
+  bool                  is_keyboard;
+  bool                  boot_format;    // sends plain boot reports in spite of report_id
+  uint8_t               report_id;      // keyboard report ID from the descriptor, 0 = none
+  hid_keyboard_report_t prev;
+} host_hid_t;
+static host_hid_t s_hid[CFG_TUH_HID];
 
 static uint8_t keyboard_count(void) {
   uint8_t n = 0;
   for (int i = 0; i < CFG_TUH_HID; i++) {
-    n += s_is_keyboard[i];
+    n += s_hid[i].is_keyboard;
   }
   return n;
 }
@@ -95,16 +103,30 @@ void tuh_umount_cb(uint8_t daddr) {
   log_printf("[host] device %u removed\r\n", daddr);
 }
 
+// Report ID of the keyboard collection, 0 if its reports carry none.
+static uint8_t keyboard_report_id(const uint8_t* desc, uint16_t len) {
+  tuh_hid_report_info_t info[8];
+  const uint8_t n = tuh_hid_parse_report_descriptor(info, 8, desc, desc ? len : 0);
+  for (uint8_t i = 0; i < n; i++) {
+    if (info[i].usage_page == HID_USAGE_PAGE_DESKTOP && info[i].usage == HID_USAGE_DESKTOP_KEYBOARD) {
+      return info[i].report_id;
+    }
+  }
+  return 0;
+}
+
 void tuh_hid_mount_cb(uint8_t dev_addr, uint8_t idx, const uint8_t* report_desc, uint16_t desc_len) {
-  (void) report_desc;
-  (void) desc_len;
   static const char* const proto_name[] = {"other", "keyboard", "mouse"};
   const uint8_t proto = tuh_hid_interface_protocol(dev_addr, idx);
   log_printf("[host] device %u HID interface %u: %s\r\n", dev_addr, idx, proto_name[proto < 3 ? proto : 0]);
 
   if (proto == HID_ITF_PROTOCOL_KEYBOARD) {
     if (idx < CFG_TUH_HID) {
-      s_is_keyboard[idx] = true;
+      host_hid_t* h = &s_hid[idx];
+      memset(h, 0, sizeof(*h));
+      h->is_keyboard = true;
+      h->report_id = keyboard_report_id(report_desc, desc_len);
+      log_printf("[host] keyboard report ID %u\r\n", h->report_id);
     }
     if (!tuh_hid_receive_report(dev_addr, idx)) {
       log_printf("[host] error: cannot request keyboard reports\r\n");
@@ -115,7 +137,7 @@ void tuh_hid_mount_cb(uint8_t dev_addr, uint8_t idx, const uint8_t* report_desc,
 void tuh_hid_umount_cb(uint8_t dev_addr, uint8_t idx) {
   (void) dev_addr;
   if (idx < CFG_TUH_HID) {
-    s_is_keyboard[idx] = false;
+    memset(&s_hid[idx], 0, sizeof(s_hid[idx]));
   }
 }
 
@@ -187,30 +209,72 @@ static bool in_report(const hid_keyboard_report_t* r, uint8_t code) {
   return false;
 }
 
-void tuh_hid_report_received_cb(uint8_t dev_addr, uint8_t idx, const uint8_t* report, uint16_t len) {
-  if (tuh_hid_interface_protocol(dev_addr, idx) == HID_ITF_PROTOCOL_KEYBOARD && len >= sizeof(hid_keyboard_report_t)) {
-    static hid_keyboard_report_t prev;
-    const hid_keyboard_report_t* r = (const hid_keyboard_report_t*) report;
+// Some keyboards ignore the boot protocol request and keep putting their report ID in front:
+// [id, modifier, reserved, keys...] instead of [modifier, reserved, 6 keys]. Returns false if
+// this is not a keyboard report.
+static bool decode_keyboard_report(host_hid_t* h, const uint8_t* report, uint16_t len, hid_keyboard_report_t* out) {
+  if (h->report_id && !h->boot_format && report[0] != h->report_id) {
+    if (len != sizeof(*out)) {
+      return false;   // another report ID on the same interface, e.g. media keys
+    }
+    h->boot_format = true;   // an ID would be there every time, so byte 0 is the modifier
+  }
+  if (h->report_id && !h->boot_format) {
+    report++;
+    len--;
+  }
+  if (len < 3) {
+    return false;
+  }
+  memset(out, 0, sizeof(*out));
+  memcpy(out, report, len < sizeof(*out) ? len : sizeof(*out));
+  return true;
+}
 
-    for (int i = 0; i < 6; i++) {
-      const uint8_t code = r->keycode[i];
-      if (code > HID_KEY_LAST_ERROR_CODE && !in_report(&prev, code)) {
-        describe_key(r->modifier, code, s_last_key, sizeof(s_last_key));
-        log_printf("[host] key down: %s (HID 0x%02X, modifiers 0x%02X)\r\n", s_last_key, code, r->modifier);
+static void log_raw_report(const uint8_t* report, uint16_t len) {
+  char hex[16 * 3 + 1] = "";
+  for (uint16_t i = 0; i < len && i < 16; i++) {
+    snprintf(hex + i * 3, 4, "%02X ", report[i]);
+  }
+  log_printf("[host] raw (%u bytes): %s\r\n", len, hex);
+}
+
+void tuh_hid_report_received_cb(uint8_t dev_addr, uint8_t idx, const uint8_t* report, uint16_t len) {
+  if (idx < CFG_TUH_HID && s_hid[idx].is_keyboard && len > 0) {
+    host_hid_t* h = &s_hid[idx];
+    hid_keyboard_report_t r;
+    log_raw_report(report, len);
+
+    if (decode_keyboard_report(h, report, len, &r)) {
+      for (int i = 0; i < 6; i++) {
+        const uint8_t code = r.keycode[i];
+        if (code > HID_KEY_LAST_ERROR_CODE && !in_report(&h->prev, code)) {
+          describe_key(r.modifier, code, s_last_key, sizeof(s_last_key));
+          log_printf("[host] key down: %s (HID 0x%02X, modifiers 0x%02X)\r\n", s_last_key, code, r.modifier);
+        }
       }
-    }
-    for (int i = 0; i < 6; i++) {
-      const uint8_t code = prev.keycode[i];
-      if (code > HID_KEY_LAST_ERROR_CODE && !in_report(r, code)) {
-        log_printf("[host] key up:   HID 0x%02X\r\n", code);
+      for (int i = 0; i < 6; i++) {
+        const uint8_t code = h->prev.keycode[i];
+        if (code > HID_KEY_LAST_ERROR_CODE && !in_report(&r, code)) {
+          log_printf("[host] key up:   HID 0x%02X\r\n", code);
+        }
       }
+      if (r.modifier != h->prev.modifier) {
+        log_printf("[host] modifiers 0x%02X\r\n", r.modifier);
+      }
+      h->prev = r;
     }
-    if (r->modifier != prev.modifier) {
-      log_printf("[host] modifiers 0x%02X\r\n", r->modifier);
-    }
-    prev = *r;
   }
 
   // Ask for the next report.
   tuh_hid_receive_report(dev_addr, idx);
+}
+
+void usb_host_print_keyboards(void) {
+  for (int i = 0; i < CFG_TUH_HID; i++) {
+    if (s_hid[i].is_keyboard) {
+      log_printf("keyboard:  HID %d, report ID %u%s\r\n", i, s_hid[i].report_id,
+                 s_hid[i].boot_format ? " (sends boot format)" : "");
+    }
+  }
 }

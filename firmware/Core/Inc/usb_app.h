@@ -13,6 +13,7 @@ uint8_t usb_host_device_count(void); // devices enumerated on the USB-A port (hu
 bool usb_host_keyboard(void);        // a boot-protocol keyboard is attached
 // The last key typed on the attached keyboard, e.g. "a" or "Ctrl+Shift+F5"; "" if none yet.
 const char* usb_host_last_key(void);
+void usb_host_print_keyboards(void);   // logs the report format of each keyboard
 
 // Implemented by main.c: one character typed in the PC's serial terminal.
 void app_on_command(char c);
