@@ -1,0 +1,115 @@
+{
+  // Terminal > Run Task... (Ctrl+Shift+B runs the default build).
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Configure (Debug)",
+      "type": "process",
+      "command": "${config:cmake.cmakePath}",
+      "args": ["--preset", "debug"],
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build (Debug)",
+      "type": "process",
+      "command": "${config:cmake.cmakePath}",
+      "args": ["--build", "--preset", "debug"],
+      "dependsOn": "Configure (Debug)",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": { "base": "$gcc", "fileLocation": ["autoDetect", "${workspaceFolder}/build/debug"] }
+    },
+    {
+      "label": "Configure (Release)",
+      "type": "process",
+      "command": "${config:cmake.cmakePath}",
+      "args": ["--preset", "release"],
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build (Release)",
+      "type": "process",
+      "command": "${config:cmake.cmakePath}",
+      "args": ["--build", "--preset", "release"],
+      "dependsOn": "Configure (Release)",
+      "group": "build",
+      "problemMatcher": { "base": "$gcc", "fileLocation": ["autoDetect", "${workspaceFolder}/build/release"] }
+    },
+    {
+      "label": "Clean",
+      "type": "process",
+      "command": "${config:cmake.cmakePath}",
+      "args": ["-E", "rm", "-rf", "build"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash (ST-LINK / SWD)",
+      "detail": "Build Debug, program the macro firmware over SWD and reset. Saved macros are kept.",
+      "type": "process",
+      "command": "${config:macropad.clt}/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe",
+      "args": ["-c", "port=SWD", "mode=UR", "-w", "build/debug/macropad.elf", "-v", "-rst"],
+      "dependsOn": "Build (Debug)",
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash (USB DFU)",
+      "detail": "Macro firmware. Board must be in DFU mode: hold BOOT0, tap RESET (or type 'd' in the serial log)",
+      "type": "process",
+      "command": "${config:macropad.clt}/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe",
+      "args": ["-c", "port=USB1", "-w", "build/debug/macropad.hex", "-v", "-s"],
+      "dependsOn": "Build (Debug)",
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash test firmware (ST-LINK / SWD)",
+      "detail": "Hardware test firmware instead of the macro firmware",
+      "type": "process",
+      "command": "${config:macropad.clt}/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe",
+      "args": ["-c", "port=SWD", "mode=UR", "-w", "build/debug/macropad_test.elf", "-v", "-rst"],
+      "dependsOn": "Build (Debug)",
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash test firmware (USB DFU)",
+      "detail": "Hardware test firmware instead of the macro firmware. Board must be in DFU mode.",
+      "type": "process",
+      "command": "${config:macropad.clt}/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe",
+      "args": ["-c", "port=USB1", "-w", "build/debug/macropad_test.hex", "-v", "-s"],
+      "dependsOn": "Build (Debug)",
+      "problemMatcher": []
+    },
+    {
+      "label": "Configure tests",
+      "type": "process",
+      "command": "${config:cmake.cmakePath}",
+      "args": ["-S", "tests", "-B", "build/tests", "-G", "Ninja", "-DCMAKE_MAKE_PROGRAM=${config:macropad.clt}/Ninja/bin/ninja.exe"],
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build tests",
+      "type": "process",
+      "command": "${config:cmake.cmakePath}",
+      "args": ["--build", "build/tests"],
+      "dependsOn": "Configure tests",
+      "problemMatcher": { "base": "$gcc", "fileLocation": ["autoDetect", "${workspaceFolder}/build/tests"] }
+    },
+    {
+      "label": "Run unit tests (on the PC)",
+      "detail": "Needs a PC compiler such as MinGW gcc on the PATH",
+      "type": "process",
+      "command": "${workspaceFolder}/build/tests/macropad_tests.exe",
+      "dependsOn": "Build tests",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "List connected ST-LINKs and DFU devices",
+      "type": "process",
+      "command": "${config:macropad.clt}/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe",
+      "args": ["-l"],
+      "problemMatcher": []
+    }
+  ]
+}

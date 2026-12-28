@@ -3,8 +3,10 @@
 A 4×4 hot-swap macro/hotkey keypad for CAD programs, built around an **STM32F405**.
 
 The keypad is programmed without any PC software: plug a regular USB keyboard
-into the keypad, press **PROG**, press the keypad key you want to assign, then
-type the key combination on the keyboard. The macro is saved to flash.
+into the keypad, press the keypad key you want to assign, then type the key
+combination on the keyboard. To record a longer sequence, press the encoder before
+and after typing it. The macro is saved to flash. Unplug the keyboard and the keypad
+plays its macros. See [firmware/README.md](firmware/README.md).
 
 ## Features (v1 target)
 
@@ -29,7 +31,7 @@ Firmware: STM32 HAL/LL + [TinyUSB](https://github.com/hathach/tinyusb)
 
 ```
 hardware/   KiCad 10 project (schematic + PCB)
-firmware/   STM32 firmware (hardware test firmware so far)
+firmware/   STM32 firmware (macro firmware and hardware test firmware)
 docs/       Design notes and plan
 ```
 
@@ -44,7 +46,8 @@ docs/       Design notes and plan
 - [ ] Dual-USB proof of concept on a dev board
 - [ ] PCB layout, plate, case
 - [x] Hardware test firmware (`firmware/`: matrix, encoder, OLED, dual USB device + host)
-- [ ] Macro firmware
+- [x] Macro firmware v1 (`firmware/`: programming from a keyboard, sequences, flash storage; runs on the board, macros still to be tried out)
+- [ ] OLED menus and key labels
 
 See [docs/plan.md](docs/plan.md) for the full plan.
 

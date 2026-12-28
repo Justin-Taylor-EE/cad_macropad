@@ -1,0 +1,36 @@
+{
+  // Open the firmware/ folder itself in VS Code (File > Open Folder) so these settings apply.
+  //
+  // STM32CubeCLT install. Tasks and launch configs read this; update it (and the
+  // cortex-debug paths below) when you install a newer CubeCLT.
+  "macropad.clt": "C:/ST/STM32CubeCLT_1.23.0",
+
+  // CMake Tools: build with CMakePresets.json (debug / release) and CubeCLT's CMake.
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": true,
+  "cmake.cmakePath": "C:/ST/STM32CubeCLT_1.23.0/CMake/bin/cmake.exe",
+
+  // IntelliSense from the CMake build (exact include paths and defines).
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+  "C_Cpp.default.compilerPath": "C:/ST/STM32CubeCLT_1.23.0/GNU-tools-for-STM32/bin/arm-none-eabi-gcc.exe",
+  "C_Cpp.default.cStandard": "c11",
+  "files.associations": { "*.h": "c" },
+
+  // Cortex-Debug: ST-LINK GDB server, GDB and programmer from CubeCLT.
+  "cortex-debug.armToolchainPath": "C:/ST/STM32CubeCLT_1.23.0/GNU-tools-for-STM32/bin",
+  "cortex-debug.gdbPath": "C:/ST/STM32CubeCLT_1.23.0/GNU-tools-for-STM32/bin/arm-none-eabi-gdb.exe",
+  "cortex-debug.stlinkPath": "C:/ST/STM32CubeCLT_1.23.0/STLink-gdb-server/bin/ST-LINK_gdbserver.exe",
+  "cortex-debug.stm32cubeprogrammer": "C:/ST/STM32CubeCLT_1.23.0/STM32CubeProgrammer/bin",
+
+  // Keep the extensions you have for other projects out of this one.
+  "platformio-ide.activateOnlyOnPlatformIOProject": true,
+
+  // Library code: don't search or watch it by default.
+  "search.exclude": { "lib/**": true, "build/**": true },
+  "files.watcherExclude": { "**/lib/**": true, "**/build/**": true },
+
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+}

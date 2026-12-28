@@ -1,0 +1,32 @@
+{
+  // Run and Debug (F5). Needs the Cortex-Debug extension and an ST-LINK on J1 (SWD).
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug (ST-LINK)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "stlink",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/debug/macropad.elf",
+      "device": "STM32F405RG",
+      "interface": "swd",
+      "svdFile": "${config:macropad.clt}/STMicroelectronics_CMSIS_SVD/STM32F405.svd",
+      "runToEntryPoint": "main",
+      "preLaunchTask": "Build (Debug)",
+      "showDevDebugOutput": "none"
+    },
+    {
+      "name": "Attach (ST-LINK)",
+      "type": "cortex-debug",
+      "request": "attach",
+      "servertype": "stlink",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/debug/macropad.elf",
+      "device": "STM32F405RG",
+      "interface": "swd",
+      "svdFile": "${config:macropad.clt}/STMicroelectronics_CMSIS_SVD/STM32F405.svd",
+      "showDevDebugOutput": "none"
+    }
+  ]
+}

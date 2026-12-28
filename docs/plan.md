@@ -55,13 +55,15 @@ host (HID + hub) on OTG_HS. Keyboard read in boot protocol.
 Programming state machine:
 
 ```
-NORMAL --PROG--> SELECT_KEY --keypad key--> CAPTURE --> SAVE --> NORMAL
-CAPTURE: chord mode (save when all keys released)
-         or sequence mode (record until PROG pressed again)
-Timeout / encoder press = cancel
+RUN --keyboard plugged in--> PROGRAM --macropad key--> ARMED --key or chord typed--> save --> PROGRAM
+                                                       ARMED --encoder--> RECORDING --encoder--> save --> PROGRAM
+any state --keyboard unplugged--> RUN (an unfinished macro is dropped)
+PROG: PROGRAM <--> PAUSED (macros work with the keyboard plugged in); in ARMED clears the macro;
+      in RECORDING discards the recording
 ```
 
-Macros stored in a reserved internal flash sector (append-log for wear levelling).
+Macros are stored in two reserved internal flash sectors (append-log for wear levelling, second
+sector for power-safe clean-up).
 
 ## Milestones
 
